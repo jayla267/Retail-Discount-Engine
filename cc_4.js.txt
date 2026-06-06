@@ -1,0 +1,79 @@
+cc_4.js
+const inventory = [
+    { name: "Laptop", category: "electronics", price: 1000, inventoryCount: 5 },
+    { name: "T-Shirt", category: "apparel", price: 25, inventoryCount: 20 },
+    { name: "Apples", category: "groceries", price: 5, inventoryCount: 50 },
+    { name: "Laundry Detergent", category: "household", price: 12, inventoryCount: 15 },
+    { name: "Books", category: "media", price: 15, inventoryCount: 8 }
+];
+
+console.log("--- Initial Inventory ---", inventory);
+
+console.log("\n--- Applying Category Discounts ---");
+
+for (let product of inventory) {
+    let discountRate = 0;
+
+    switch (product.category) {
+        case "electronics":
+            discountRate = 0.20;
+            break;
+        case "apparel":
+            discountRate = 0.15;
+            break;
+        case "groceries":
+        case "household":
+            discountRate = 0.10;
+            break;
+        default:
+            discountRate = 0.00;
+            break;
+    }
+
+    product.price = product.price * (1 - discountRate);
+    console.log(`Product: ${product.name} | Category: ${product.category} | New Price: $${product.price.toFixed(2)}`);
+}
+
+console.log("\n--- Simulating Customer Checkout ---");
+
+let customerType = "senior"; 
+let customerExtraDiscount = 0;
+
+if (customerType === "student") {
+    customerExtraDiscount = 0.05;
+} else if (customerType === "senior") {
+    customerExtraDiscount = 0.07;
+} else {
+    customerExtraDiscount = 0.00;
+}
+
+for (let customerNum = 1; customerNum <= 3; customerNum++) {
+    let cartTotal = 0;
+
+    for (let product of inventory) {
+        if (product.inventoryCount > 0) {
+            cartTotal += product.price;
+            product.inventoryCount -= 1;
+        }
+    }
+
+    let finalTotal = cartTotal * (1 - customerExtraDiscount);
+    console.log(`Customer #${customerNum} (${customerType}): Total Cost: $${finalTotal.toFixed(2)}`);
+}
+
+console.log("\n--- Inspection of a Single Product ---");
+
+const singleProduct = inventory[0];
+
+for (let key in singleProduct) {
+    console.log(`${key}: ${singleProduct[key]}`);
+}
+
+console.log("\n--- Final Inventory Status Report ---");
+
+for (let product of inventory) {
+    console.log(`Product Report: ${product.name}`);
+    for (let [key, value] of Object.entries(product)) {
+        console.log(`   -> ${key}: ${value}`);
+    }
+}
